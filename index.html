@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Studios "Houston's Ink Therapy" — Houston, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--black:#0a0a0a;--gold:#c9a84c;--dark:#111;--grey:#1c1c1c;--light:#f0ece0;}
+body{font-family:'Raleway',sans-serif;background:var(--black);color:var(--light);}
+.demo-banner{background:var(--gold);color:#000;text-align:center;padding:11px 20px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.demo-banner a{color:#000;text-decoration:underline;}
+nav{background:#0d0d0d;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a2a;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.15em;color:var(--light);}
+.logo span{color:var(--gold);}
+.nav-links a{color:#888;text-decoration:none;margin-left:28px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.hero{min-height:90vh;background:linear-gradient(135deg,#0a0a0a 0%,#1a1300 60%,#0a0a0a 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,.08) 0%,transparent 70%);}
+.hero-inner{position:relative;z-index:1;}
+.hero-tag{font-size:12px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:86px;line-height:.95;letter-spacing:.05em;color:#fff;margin-bottom:20px;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{font-size:16px;color:#aaa;font-weight:300;letter-spacing:.05em;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:#000;padding:14px 36px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;}
+.btn-outline{border:1px solid #555;color:#ccc;padding:13px 34px;text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
+.divider{width:48px;height:2px;background:var(--gold);margin:0 auto 16px;}
+section{padding:80px 48px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:.06em;text-align:center;color:#fff;margin-bottom:8px;}
+.section-title em{color:var(--gold);font-style:normal;}
+.section-sub{text-align:center;font-size:12px;letter-spacing:.18em;color:#666;text-transform:uppercase;margin-bottom:52px;}
+.services{background:var(--grey);}
+.services-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;}
+.service-card{background:#111;padding:36px 24px;text-align:center;border:1px solid #1e1e1e;transition:border-color .3s;}
+.service-card:hover{border-color:var(--gold);}
+.service-icon{font-size:32px;margin-bottom:16px;}
+.service-card h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.1em;color:#fff;margin-bottom:8px;}
+.service-card p{font-size:13px;color:#777;line-height:1.7;}
+.artists{background:var(--black);}
+.artists-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;}
+.artist-card{border:1px solid #1e1e1e;padding:32px 28px;text-align:center;}
+.artist-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#1a1400,#2a2000);border:2px solid var(--gold);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:42px;}
+.artist-card h3{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.08em;color:#fff;margin-bottom:6px;}
+.artist-card p{font-size:13px;color:#888;line-height:1.6;}
+.tag{display:inline-block;margin-top:10px;padding:4px 12px;border:1px solid var(--gold);font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;}
+.reviews{background:var(--grey);}
+.reviews-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;}
+.review{padding:28px;border-left:3px solid var(--gold);background:#111;}
+.stars{color:var(--gold);font-size:13px;margin-bottom:10px;}
+.review p{font-size:14px;color:#bbb;line-height:1.8;font-style:italic;margin-bottom:14px;}
+.reviewer{font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+.contact{background:var(--black);border-top:1px solid #1e1e1e;}
+.contact-inner{max-width:700px;margin:0 auto;text-align:center;}
+.contact-grid{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin:36px 0;}
+.contact-item h4{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.15em;color:var(--gold);margin-bottom:6px;}
+.contact-item p,.contact-item a{font-size:14px;color:#aaa;text-decoration:none;line-height:1.6;}
+.book-btn{display:inline-block;background:var(--gold);color:#000;padding:16px 56px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.12em;text-decoration:none;margin-top:16px;}
+footer{background:#050505;text-align:center;padding:24px;font-size:11px;color:#444;border-top:1px solid #111;}
+</style>
+</head>
+<body>
+<div class="demo-banner">WEBSITE PREVIEW — Contact <a href="mailto:morgan@skystonedigital.com">morgan@skystonedigital.com</a> to claim this site</div>
+<nav>
+  <div class="logo">MS <span>STUDIOS</span></div>
+  <div class="nav-links">
+    <a href="#">Services</a><a href="#">Artists</a><a href="#">Gallery</a><a href="#">Book</a>
+  </div>
+</nav>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Houston's Ink Therapy · Gulf Freeway, Houston TX</div>
+    <h1>INK IS<br><em>THERAPY</em><br>MADE VISIBLE</h1>
+    <p class="hero-sub">Custom tattoos, piercings & microblading by Houston's most dedicated artists. Walk-ins welcome.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-gold">Book a Session</a>
+      <a href="#" class="btn-outline">View Artist Gallery</a>
+    </div>
+  </div>
+</div>
+<section class="services">
+  <div class="section-title">WHAT WE <em>DO</em></div>
+  <div class="divider"></div>
+  <p class="section-sub">Art · Piercings · Microblading</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🖤</div><h3>Custom Tattoos</h3><p>From concept to skin — every piece is original and built around your vision.</p></div>
+    <div class="service-card"><div class="service-icon">⚫</div><h3>Black & Grey Realism</h3><p>Portraits, textures, and depth that look like photographs on your skin.</p></div>
+    <div class="service-card"><div class="service-icon">🎨</div><h3>Color & Neo-Trad</h3><p>Rich, vibrant color work with bold lines and illustrative detail.</p></div>
+    <div class="service-card"><div class="service-icon">💎</div><h3>Fine Line</h3><p>Delicate, precise line work for minimalist and botanical styles.</p></div>
+    <div class="service-card"><div class="service-icon">👁️</div><h3>Piercings</h3><p>Professional body piercing with implant-grade jewelry in a sterile environment.</p></div>
+    <div class="service-card"><div class="service-icon">✨</div><h3>Microblading</h3><p>Natural-looking brow enhancement that frames your face perfectly.</p></div>
+  </div>
+</section>
+<section class="artists">
+  <div class="section-title">THE <em>ARTISTS</em></div>
+  <div class="divider"></div>
+  <p class="section-sub">Tattooed by passion · Driven by craft</p>
+  <div class="artists-grid">
+    <div class="artist-card"><div class="artist-avatar">🎨</div><h3>Mike</h3><p>Known for clean line work and exceptional attention to detail across all styles.</p><span class="tag">All Styles · Fine Line</span></div>
+    <div class="artist-card"><div class="artist-avatar">⚫</div><h3>Fredo</h3><p>Realism specialist. His black & grey shading and portraiture is unmatched in Houston.</p><span class="tag">Realism · Black & Grey</span></div>
+    <div class="artist-card"><div class="artist-avatar">✨</div><h3>Kim</h3><p>Ultra-light touch, incredible line work. Specializes in fine line and microblading.</p><span class="tag">Fine Line · Microblading</span></div>
+  </div>
+</section>
+<section class="reviews">
+  <div class="section-title">WHAT CLIENTS <em>SAY</em></div>
+  <div class="divider"></div>
+  <p class="section-sub">Real people · Real ink · Real results</p>
+  <div class="reviews-grid">
+    <div class="review"><div class="stars">★★★★★</div><p>"Mike did my half sleeve and I get stopped constantly by people asking where I got it done. This shop is the real deal."</p><div class="reviewer">— DeShawn M., Houston</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>"Fredo's black and grey work is insane. I showed him a photo and he turned it into something way better than I imagined."</p><div class="reviewer">— Alexis T., Pearland</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>"Clean shop, cool vibe, amazing artists. I won't go anywhere else. Kim's microblading changed my face for the better."</p><div class="reviewer">— Vanessa R., Sugar Land</div></div>
+  </div>
+</section>
+<section class="contact">
+  <div class="contact-inner">
+    <div class="section-title">BOOK YOUR <em>SESSION</em></div>
+    <div class="divider"></div>
+    <p style="color:#777;font-size:14px;margin-top:16px;">Walk-ins welcome · Appointments for custom work · Late night hours available</p>
+    <div class="contact-grid">
+      <div class="contact-item"><h4>Location</h4><p>10709 Gulf Fwy<br>Houston, TX 77034</p></div>
+      <div class="contact-item"><h4>Phone</h4><p><a href="tel:7133557023">(713) 355-7023</a></p></div>
+      <div class="contact-item"><h4>Email</h4><p><a href="mailto:Houstons.INK.Therapy@gmail.com">Houstons.INK.Therapy@gmail.com</a></p></div>
+      <div class="contact-item"><h4>Hours</h4><p>Daily: 5:00 PM – 2:00 AM<br>Late nights available</p></div>
+    </div>
+    <a href="#" class="book-btn">BOOK YOUR SESSION</a>
+  </div>
+</section>
+<footer>© 2026 MS Studios "Houston's Ink Therapy" · Houston, TX · Site by Skystone Digital</footer>
+</body>
+</html>
